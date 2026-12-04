@@ -1,0 +1,216 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RICKY PRODUCTION STUDIO AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:white;font-family:Arial,sans-serif}
+header{padding:22px;background:linear-gradient(120deg,#111827,#725018);text-align:center}
+header h1{color:#ffd875;font-size:23px}
+header p{font-size:12px}
+main{padding:15px;max-width:700px;margin:auto}
+.card{background:#202c3d;border:1px solid #48546a;border-radius:13px;padding:15px;margin-bottom:15px}
+h2{font-size:17px;color:#ffd875}
+label{display:block;margin:12px 0 6px}
+input,textarea,select{width:100%;padding:12px;border-radius:8px;border:1px solid #64748b;background:#111c2b;color:white;font-size:14px}
+textarea{min-height:85px}
+button{background:#d5a33e;color:#171717;border:0;padding:12px;border-radius:8px;font-weight:bold;margin-top:12px;width:100%;font-size:14px}
+button.secondary{background:#40516b;color:white}
+.result{white-space:pre-wrap;line-height:1.6;font-size:13px;background:#111c2b;padding:12px;border-radius:8px;overflow-wrap:anywhere}
+.small{font-size:11px;color:#bdc8d8}
+</style>
+</head>
+<body>
+<header>
+<h1>👑 RICKY PRODUCTION</h1>
+<strong>STUDIO AI</strong>
+<p>THE FUTURE OF DRAMA PRODUCTION</p>
+</header>
+<main>
+<div class="card">
+<h2>🎬 DASHBOARD PRODUKSI</h2>
+<p>Selamat datang di studio produksi drama Ricky.</p>
+<p>7 Divisi AI | 18 Scene | Facebook Reels</p>
+</div>
+
+<div class="card">
+<h2>🤖 7 DIVISI AI</h2>
+<div id="divisions"></div>
+</div>
+
+<div class="card">
+<h2>1. 🎥 BUAT EPISODE DRAMA</h2>
+<label>Judul drama</label>
+<input id="judul" value="Ricky dan Anindya Menolong Nenek Miskin">
+<label>Tema cerita</label>
+<select id="tema">
+<option>Kebaikan dan berbagi</option>
+<option>Konflik keluarga</option>
+<option>Penghinaan dan balas kebaikan</option>
+<option>Perjuangan hidup</option>
+<option>Pengkhianatan dan keadilan</option>
+</select>
+<label>Jumlah scene</label>
+<select id="jumlah">
+<option value="18">18 Scene</option>
+<option value="12">12 Scene</option>
+<option value="6">6 Scene</option>
+</select>
+<label>Deskripsi cerita</label>
+<textarea id="cerita">Ricky dan Anindya bertemu seorang nenek miskin yang diabaikan keluarganya. Mereka memberikan pertolongan dan mengubah kehidupan nenek tersebut.</textarea>
+<button onclick="buatDrama()">🚀 GENERATE DRAMA</button>
+</div>
+
+<div class="card">
+<h2>2. 🔒 PENGUNCI KARAKTER</h2>
+<label>Karakter Ricky</label>
+<textarea id="ricky">Ricky, pria Indonesia usia 30 tahun, wajah tampan sederhana, rambut textured fade. Memakai jas hitam, kemeja putih, dasi hitam, celana hitam dan sepatu formal hitam. Direktur utama perusahaan.</textarea>
+<label>Karakter Anindya</label>
+<textarea id="anindya">Anindya, wanita Indonesia dewasa, istri Ricky, berwajah lembut, anggun, baik hati dan penyayang. Pertahankan pakaian sesuai referensi karakter.</textarea>
+<button onclick="kunci()">🔐 SIMPAN PENGUNCI KARAKTER</button>
+<p id="status" class="small">Karakter belum dikunci.</p>
+</div>
+
+<div class="card">
+<h2>3. 📋 HASIL PRODUKSI 18 SCENE</h2>
+<div id="hasil" class="result">Hasil drama akan muncul di sini.</div>
+<button class="secondary" onclick="salin('hasil')">📋 SALIN HASIL DRAMA</button>
+</div>
+
+<div class="card">
+<h2>4. 🎙️ PROMPT VIDEO AI</h2>
+<div id="prompt" class="result">Prompt video akan muncul setelah drama dibuat.</div>
+<button class="secondary" onclick="salin('prompt')">SALIN PROMPT VIDEO</button>
+</div>
+
+<div class="card">
+<h2>5. 🎵 MUSIK DRAMA</h2>
+<div id="musik" class="result">Musik akan disesuaikan dengan cerita.</div>
+</div>
+
+<div class="card">
+<h2>6. 🖼️ THUMBNAIL FACEBOOK</h2>
+<label>Judul thumbnail</label>
+<input id="thumb" placeholder="Masukkan judul thumbnail">
+<div class="result" id="thumbhasil">Rasio 9:16 | Dramatis | Tulisan besar | Ekspresi emosional</div>
+<button onclick="buatThumb()">BUAT KONSEP THUMBNAIL</button>
+</div>
+
+<div class="card">
+<h2>7. 📱 PUBLIKASI FACEBOOK</h2>
+<label>Deskripsi postingan</label>
+<textarea id="caption" placeholder="Deskripsi episode Facebook"></textarea>
+<label>Hashtag</label>
+<input id="tag" value="#RickyProduction #DramaSosial #Kebaikan">
+<button onclick="buatCaption()">BUAT CAPTION</button>
+<div id="caphasil" class="result"></div>
+</div>
+
+<div class="card">
+<h2>⚙️ CATATAN SISTEM</h2>
+<p class="small">Versi 1.0 — Aplikasi web Android. Generator ini bekerja secara lokal untuk menyusun naskah dan prompt. Pembuatan video AI, suara otomatis, dan gambar AI membutuhkan integrasi layanan AI online.</p>
+</div>
+</main>
+<script>
+const divisi=[
+"1. Sutradara AI — Alur dan arahan adegan",
+"2. Penulis AI — Cerita dan dialog",
+"3. Visual AI — Visual setiap scene",
+"4. Kamera AI — Sudut dan gerakan kamera",
+"5. Audio AI — Musik dan suasana",
+"6. Thumbnail AI — Konsep poster",
+"7. Publisher AI — Caption dan publikasi"
+];
+document.getElementById('divisions').innerHTML=
+divisi.map(x=>'<p>✅ '+x+'</p>').join('');
+
+let terkunci=false;
+
+function kunci(){
+terkunci=true;
+document.getElementById('status').innerText=
+'🔒 Karakter Ricky dan Anindya tersimpan untuk sesi ini.';
+}
+
+function buatDrama(){
+const judul=document.getElementById('judul').value;
+const cerita=document.getElementById('cerita').value;
+const jumlah=Number(document.getElementById('jumlah').value);
+const tema=document.getElementById('tema').value;
+const r=document.getElementById('ricky').value;
+const a=document.getElementById('anindya').value;
+let hasil='',prompt='';
+const alur=[
+'HOOK: Perlihatkan kejadian mengejutkan yang membuat penonton penasaran.',
+'Ricky dan Anindya memulai aktivitas mereka.',
+'Mereka menemukan seorang nenek yang membutuhkan pertolongan.',
+'Anindya memperhatikan kondisi nenek dengan penuh perhatian.',
+'Ricky mendekati nenek dan menyapa dengan sopan.',
+'Nenek menceritakan kesulitan hidupnya.',
+'Anindya merasa terharu mendengar cerita tersebut.',
+'Ricky memutuskan untuk membantu.',
+'Mereka menyiapkan bantuan kebutuhan sehari-hari.',
+'Nenek awalnya merasa malu menerima pertolongan.',
+'Anindya memberikan semangat kepada nenek.',
+'Ricky menyerahkan bantuan dengan tulus.',
+'Nenek mulai menangis haru.',
+'Warga sekitar menyaksikan kebaikan tersebut.',
+'Terjadi momen emosional antara nenek dan Anindya.',
+'Ricky menyampaikan pesan tentang pentingnya berbagi.',
+'Nenek mengucapkan doa untuk Ricky dan Anindya.',
+'ENDING: Ricky dan Anindya pulang dengan bahagia. CTA: Ayo doakan semoga kebaikan selalu menyertai kita.'
+];
+for(let i=0;i<jumlah;i++){
+let nomor=i+1;
+let visual=alur[i%alur.length];
+hasil+='SCENE '+String(nomor).padStart(2,'0')+
+' (10 DETIK)\n';
+hasil+='LOKASI: Lingkungan desa Indonesia.\n';
+hasil+='VISUAL: '+visual+'\n';
+hasil+='DIALOG: ';
+if(i===0) hasil+='"Anindya: Ricky, lihat nenek itu. Sepertinya membutuhkan bantuan."';
+else if(i===jumlah-1) hasil+='"Nenek: Semoga kalian selalu diberikan kesehatan dan rezeki."';
+else hasil+='"Ricky: Kita harus saling membantu. Anindya: Benar, kebaikan sekecil apa pun sangat berarti."';
+hasil+='\nKAMERA: Medium shot, close-up ekspresi, cinematic movement.\n';
+hasil+='MUSIK: '+(i<5?'Piano misterius dan emosional': 'Piano lembut dan biola haru')+'\n\n';
+prompt+='SCENE '+nomor+': '+visual+
+'\nPertahankan karakter:\nRICKY: '+r+
+'\nANINDYA: '+a+
+'\nGaya visual realistis, cinematic, rasio 9:16. Durasi 10 detik.\n\n';
+}
+document.getElementById('hasil').innerText=
+'JUDUL: '+judul+'\nTEMA: '+tema+'\nCERITA: '+cerita+
+'\n\n'+hasil;
+document.getElementById('prompt').innerText=prompt;
+document.getElementById('musik').innerText=
+'Awal: piano misterius.\nKonflik: piano dramatis dan string.\nAkhir: piano emosional dan biola lembut.\nGunakan musik bebas lisensi.';
+}
+
+function buatThumb(){
+let t=document.getElementById('thumb').value;
+document.getElementById('thumbhasil').innerText=
+'JUDUL: '+t+
+'\nRASIO: 9:16\nVISUAL: Ricky dan Anindya bersama nenek, ekspresi emosional, suasana dramatis.\nSTIKER: EKSKLUSIF • BIKIN HARU • WAJIB TONTON\nWARNA: Emas premium dan kontras tinggi.';
+}
+
+function buatCaption(){
+document.getElementById('caphasil').innerText=
+document.getElementById('caption').value+
+'\n\n'+document.getElementById('tag').value+
+'\nJangan lupa like, komentar dan bagikan!';
+}
+
+function salin(id){
+const t=document.getElementById(id).innerText;
+if(navigator.clipboard){
+navigator.clipboard.writeText(t).then(()=>alert('Berhasil disalin!'));
+}else{
+alert('Pilih dan salin teks secara manual.');
+}
+}
+</script>
+</body>
+</html>
